@@ -1,0 +1,27 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-in-the-frontend-use-the-authenticated-user-s-principal-to-call-the-backend-isadmin-query-on-page-load-in-the-adminpage-videomanager-component-and-any-other-location-that-renders-upload-controls-including-the-drag-and-drop-zone-file-picker-url-input-and-the-submit-button-for-adding-a-new-video-conditionally-hide-those-controls-when-the-current-user-is-not-an-admin-non-admin-visitors-who-navigate-to-the-admin-page-should-see-the-video-list-and-ad-management-sections-in-a-read-only-state-but-must-not-see-any-upload-form-drag-and-drop-zone-or-delete-buttons-for-videos",
+      "featureTitle": "In the frontend, use the authenticated user's principal to call the backend `isAdmin` query on page load. In the AdminPage, VideoManager component, and any other location that renders upload controls (including the drag-and-drop zone, file picker, URL input, and the submit button for adding a new video), conditionally hide those controls when the current user is not an admin. Non-admin visitors who navigate to the Admin page should see the video list and ad management sections in a read-only state, but must not see any upload form, drag-and-drop zone, or delete buttons for videos.",
+      "files": [
+        "frontend/src/components/VideoManager.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

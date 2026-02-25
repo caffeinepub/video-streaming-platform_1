@@ -1,0 +1,36 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Restrict video upload to admin users only",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Hide video upload and delete controls from non-admin users in the frontend",
+      "acceptanceCriteria": [
+        "A `useIsAdmin` hook (or equivalent) fetches the `isAdmin` result for the currently authenticated principal using React Query.",
+        "The drag-and-drop upload zone, file picker, URL input field, and upload submit button in VideoManager are not rendered when `isAdmin` returns false.",
+        "The video delete button in VideoManager is hidden for non-admin users.",
+        "An unauthenticated (anonymous) user is treated as non-admin and sees no upload or delete controls.",
+        "Admin users see the full upload interface as before.",
+        "No upload-related controls are accessible via the DOM for non-admin users (not just visually hidden)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a `useIsCallerAdmin` React Query hook that calls the backend `isCallerAdmin()` function to determine if the current user is an admin. The hook should be enabled only when the actor is available and should return a boolean indicating admin status. Cache the result with queryKey ['isCallerAdmin']."
+        },
+        {
+          "path": "frontend/src/components/VideoManager.tsx",
+          "operation": "modify",
+          "description": "Import and use the `useIsCallerAdmin` hook to fetch the current user's admin status. Conditionally render the entire upload form section (including drag-and-drop zone, file picker, URL input, and submit button) only when `isCallerAdmin` returns true. Hide the delete button for each video when the user is not an admin. When the user is non-admin, display the video list in read-only mode without any mutation controls. Ensure controls are completely omitted from the DOM (not just hidden via CSS) when the user lacks admin privileges."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Import and use the `useIsCallerAdmin` hook to determine if the current user is an admin. Display a message or informational banner at the top of the AdminPage when a non-admin user accesses the page, informing them that they are viewing in read-only mode. Ensure that the VideoManager, AdManager, and AdAssignment components respect the admin status passed down or fetched internally. Non-admin users should see the content but without any create/edit/delete capabilities."
+        }
+      ]
+    }
+  ]
+}

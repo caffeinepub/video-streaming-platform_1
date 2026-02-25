@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with dark OKLCH color system using charcoal backgrounds and amber/orange accents, custom utility classes for glow effects, card hover animations, and text gradients. Imports Inter and Space Grotesk fonts.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom amber palette, surface colors, Space Grotesk/Inter font families, enhanced border radii, amber glow box shadows, and fade-in/pulse animations.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend operations including `useIsCallerAdmin`, video/ad CRUD, and localStorage ID tracking; updated `useUploadVideo` and `useCreateAd` mutations to wrap URL strings with `ExternalBlob.fromURL()` to match the new backend interface.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup (/, /video/:id, /admin routes), ThemeProvider for dark mode, and RootLayout with persistent NavigationBar and Footer.",
+  "frontend/src/components/NavigationBar.tsx": "Sticky top navigation bar with StreamFlow logo, Home/Admin links with active state highlighting, and responsive mobile menu.",
+  "frontend/src/components/Footer.tsx": "Site footer with StreamFlow branding, dynamic copyright year, and caffeine.ai attribution link with UTM tracking.",
+  "frontend/src/components/VideoCard.tsx": "Clickable video card with thumbnail, play overlay, view count badge, title, and description; updated to use `video.thumbnail.getDirectURL()` instead of the removed `thumbnailUrl` string field.",
+  "frontend/src/components/AdOverlay.tsx": "Full-screen ad overlay component supporting video/image ads with countdown timer and skip button; updated to use `ad.adMedia.getDirectURL()` instead of the removed `adMediaUrl` string field.",
+  "frontend/src/hooks/useAdPlayback.ts": "Custom hook managing ad sequencing state machine for pre-roll, mid-roll (timestamp-triggered), and post-roll ad phases with played-ad tracking.",
+  "frontend/src/components/VideoPlayer.tsx": "HTML5 video player with custom controls, YouTube/Vimeo embed support, and integrated ad playback; updated to derive the video URL via `video.video.getDirectURL()` instead of the removed `videoUrl` string field.",
+  "frontend/src/pages/VideoPlayerPage.tsx": "Video detail page fetching video metadata and ads by ID, rendering VideoPlayer with ad data, showing video info/description, and listing attached ads.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero section and responsive video grid, loading skeletons, empty state with admin CTA, and view count display.",
+  "frontend/src/components/VideoManager.tsx": "Admin video management component that uses `useIsCallerAdmin` to conditionally render the Add Video button, drag-and-drop upload form, and per-video delete buttons — non-admin users see the video list in read-only mode with no mutation controls in the DOM.",
+  "frontend/src/components/AdManager.tsx": "Admin ad management component with create-ad form (placement type, media URL, click-through URL, mid-roll timestamp offset), ad list with placement badges, and delete actions.",
+  "frontend/src/components/AdAssignment.tsx": "Admin ad-to-video assignment UI with video/ad selectors, assignment preview showing placement type and timing, and success/error feedback.",
+  "frontend/src/pages/AdminPage.tsx": "Admin panel page with three tabs (Videos, Ads, Assign Ads) that uses `useIsCallerAdmin` to display an amber read-only banner at the top when a non-admin user visits the page."
+}

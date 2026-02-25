@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T00:00:24.214Z",
+  "summary": "The diff implements most of REQ-8 and REQ-9. The frontend correctly adds a `useIsCallerAdmin` hook, conditionally hides upload controls and delete buttons in VideoManager, and shows a read-only banner in AdminPage for non-admins. The backend introduces an authorization/access-control system. However, several specific acceptance criteria from REQ-8 are not clearly met: the `uploadVideo` function checks for `#user` permission (not `#admin`), the `isAdmin` query function exposed to callers appears to be `isCallerAdmin` rather than `isAdmin(principal)` as specified, and the bootstrap mechanism (controller as first admin) is not visible in the truncated diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "An `isAdmin` query function accepts a principal and returns a boolean.",
+      "reason": "The diff exposes `isCallerAdmin()` (no principal parameter) rather than `isAdmin(principal)` that accepts an arbitrary principal. The frontend hook also calls `actor.isCallerAdmin()`. The spec requires a function accepting a principal argument.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "The `uploadVideo` function checks that the caller is an admin; non-admins receive an error.",
+      "reason": "In backend/main.mo, `uploadVideo` checks `AccessControl.hasPermission(accessControlState, caller, #user)` — a `#user` permission check — rather than an `#admin` permission check. This means non-admin authenticated users may still be able to upload videos.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "The canister controller/deployer is automatically treated as an admin and a stable set of admin principals is stored in the backend actor.",
+      "reason": "The bootstrap mechanism and stable storage of admin principals are in authorization/access-control files that are not shown in the diff. There is no visible evidence in the truncated backend/main.mo that the controller is bootstrapped as an admin or that a stable set of admins is declared.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "A `useIsAdmin` hook (or equivalent) fetches the `isAdmin` result for the currently authenticated principal using React Query.",
+      "reason": "The hook is named `useIsCallerAdmin` and calls `actor.isCallerAdmin()` rather than passing the authenticated principal to an `isAdmin(principal)` function. While functionally similar, the spec explicitly calls for querying with the principal.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A URL parameter utility module with functions for persisting URL parameters in sessionStorage, including a secret token mechanism used in useActor.ts to call `_initializeAccessControlWithSecret`.",
+      "reason": "Neither the build request nor the requirements mention a secret token URL parameter, sessionStorage persistence of admin tokens, or an `_initializeAccessControlWithSecret` backend call. This is an access control bootstrap mechanism not requested.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "A backend/migration.mo module providing data migration logic between old and new actor state shapes.",
+      "reason": "The build request does not mention any data migration requirement. This module was added without being requested.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/AdOverlay.tsx",
+    "frontend/src/components/VideoCard.tsx",
+    "frontend/src/components/VideoManager.tsx",
+    "frontend/src/components/VideoPlayer.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

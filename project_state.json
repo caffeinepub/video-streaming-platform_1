@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Video streaming website with a backend that supports placing ads in videos.",
+  "architectural_notes": [
+    "Backend required for video hosting, streaming, and ad management",
+    "Ad insertion system should support pre-roll, mid-roll, or post-roll ad placement",
+    "Upload/admin features must be hidden from general users; only admin-authenticated users can access upload and management functionality"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-an-admin-panel-page-in-the-frontend-where-the-site-owner-can-upload-add-new-videos-by-providing-metadata-and-a-video-url-manage-existing-videos-edit-metadata-delete-create-and-manage-ads-and-assign-ads-to-specific-videos-or-set-them-as-global",
+      "title": "Implement an admin panel page in the frontend where the site owner can: upload/add new videos (by providing metadata and a video URL), manage existing videos (edit metadata, delete), create and manage ads, and assign ads to specific videos or set them as global.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-main-video-browsing-page-showing-a-grid-of-video-thumbnails-with-title-description-preview-and-view-count-clicking-a-video-navigates-to-the-video-player-page",
+      "title": "Build the main video browsing page showing a grid of video thumbnails with title, description preview, and view count. Clicking a video navigates to the video player page.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-video-player-page-that-plays-the-selected-video-using-an-html5-video-element-or-embedded-iframe-for-external-urls-the-player-must-handle-ad-playback-display-pre-roll-ads-before-the-video-starts-inject-mid-roll-ads-at-configured-timestamps-by-pausing-the-main-video-and-show-post-roll-ads-after-the-video-ends-ad-overlays-should-show-a-skip-button-after-5-seconds-for-skippable-ads-and-display-the-click-through-url-as-a-clickable-banner",
+      "title": "Build a video player page that plays the selected video using an HTML5 video element or embedded iframe for external URLs. The player must handle ad playback: display pre-roll ads before the video starts, inject mid-roll ads at configured timestamps by pausing the main video, and show post-roll ads after the video ends. Ad overlays should show a skip button after 5 seconds (for skippable ads) and display the click-through URL as a clickable banner.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-sleek-modern-dark-theme-visual-design-across-the-entire-site-use-a-dark-charcoal-near-black-background-with-accent-colors-in-amber-orange-to-evoke-an-energetic-streaming-platform-aesthetic-use-clean-sans-serif-typography-subtle-card-hover-effects-and-a-persistent-top-navigation-bar-with-the-site-logo-and-links-to-home-and-admin",
+      "title": "Apply a sleek, modern dark-theme visual design across the entire site. Use a dark charcoal/near-black background with accent colors in amber/orange to evoke an energetic streaming platform aesthetic. Use clean sans-serif typography, subtle card hover effects, and a persistent top navigation bar with the site logo and links to Home and Admin.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-drag-and-drop-upload-zone-to-the-videomanager-component-in-the-admin-panel-so-that-site-owners-can-drag-a-video-file-from-their-computer-onto-the-zone-to-select-it-for-upload-the-drop-zone-should-display-a-visual-indicator-border-highlight-icon-and-instructional-text-in-its-idle-state-and-change-appearance-when-a-file-is-dragged-over-it-when-a-file-is-dropped-or-selected-via-the-drop-zone-s-click-to-browse-fallback-the-chosen-filename-should-be-displayed-and-the-file-should-be-treated-as-the-video-source-stored-as-a-local-object-url-or-passed-through-the-existing-upload-flow-the-drag-and-drop-zone-should-coexist-with-the-existing-url-input-field-allowing-the-user-to-either-paste-a-url-or-upload-a-file",
+      "title": "Add a drag-and-drop upload zone to the VideoManager component in the admin panel so that site owners can drag a video file from their computer onto the zone to select it for upload. The drop zone should display a visual indicator (border highlight, icon, and instructional text) in its idle state, and change appearance when a file is dragged over it. When a file is dropped or selected via the drop zone's click-to-browse fallback, the chosen filename should be displayed and the file should be treated as the video source (stored as a local object URL or passed through the existing upload flow). The drag-and-drop zone should coexist with the existing URL input field, allowing the user to either paste a URL or upload a file.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-frontend-use-the-authenticated-user-s-principal-to-call-the-backend-isadmin-query-on-page-load-in-the-adminpage-videomanager-component-and-any-other-location-that-renders-upload-controls-including-the-drag-and-drop-zone-file-picker-url-input-and-the-submit-button-for-adding-a-new-video-conditionally-hide-those-controls-when-the-current-user-is-not-an-admin-non-admin-visitors-who-navigate-to-the-admin-page-should-see-the-video-list-and-ad-management-sections-in-a-read-only-state-but-must-not-see-any-upload-form-drag-and-drop-zone-or-delete-buttons-for-videos",
+      "title": "In the frontend, use the authenticated user's principal to call the backend `isAdmin` query on page load. In the AdminPage, VideoManager component, and any other location that renders upload controls (including the drag-and-drop zone, file picker, URL input, and the submit button for adding a new video), conditionally hide those controls when the current user is not an admin. Non-admin visitors who navigate to the Admin page should see the video list and ad management sections in a read-only state, but must not see any upload form, drag-and-drop zone, or delete buttons for videos.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Video streaming website frontend",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Backend system for video hosting and streaming",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Ad placement system for inserting ads into videos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model and actor that stores video metadata including: video ID, title, description, thumbnail URL, video URL (hosted externally or as a reference), upload timestamp, view count, and owner/uploader principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement an ad placement system in the backend that allows attaching ads to videos. Each ad record should include: ad ID, title, advertiser name, ad media URL, click-through URL, duration in seconds, and placement type (pre-roll, mid-roll, post-roll). Support associating one or more ads with a specific video or setting global/default ads that apply to all videos.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add drag-and-drop file upload support in the admin panel so site owners can upload video files directly from their computer.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Restrict video upload functionality to admin users only. Hide upload options from general/non-admin users.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add an admin principal management system to the backend. Store a set of authorized admin principals. Provide a query function `isAdmin(principal)` that returns true if the given principal is in the admin set, and an initial bootstrap mechanism (e.g., the canister deployer/controller is automatically the first admin).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Video Streaming Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

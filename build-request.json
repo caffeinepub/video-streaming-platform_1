@@ -1,0 +1,63 @@
+{
+  "kind": "build_request",
+  "title": "Restrict video upload to admin users only",
+  "projectName": "StreamFlow",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Add an admin principal management system to the backend. Store a set of authorized admin principals. Provide a query function `isAdmin(principal)` that returns true if the given principal is in the admin set, and an initial bootstrap mechanism (e.g., the canister deployer/controller is automatically the first admin).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Only allow admin to upload videos. Do not show upload options to general users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A stable set of admin principals is stored in the backend actor.",
+        "The canister controller/deployer is automatically treated as an admin.",
+        "An `isAdmin` query function accepts a principal and returns a boolean.",
+        "The `uploadVideo` (and any related mutation) function checks that the caller is an admin; non-admins receive an error."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "In the frontend, use the authenticated user's principal to call the backend `isAdmin` query on page load. In the AdminPage, VideoManager component, and any other location that renders upload controls (including the drag-and-drop zone, file picker, URL input, and the submit button for adding a new video), conditionally hide those controls when the current user is not an admin. Non-admin visitors who navigate to the Admin page should see the video list and ad management sections in a read-only state, but must not see any upload form, drag-and-drop zone, or delete buttons for videos.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Only allow admin to upload videos. Do not show upload options to general users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A `useIsAdmin` hook (or equivalent) fetches the `isAdmin` result for the currently authenticated principal using React Query.",
+        "The drag-and-drop upload zone, file picker, URL input field, and upload submit button in VideoManager are not rendered when `isAdmin` returns false.",
+        "The video delete button in VideoManager is hidden for non-admin users.",
+        "An unauthenticated (anonymous) user is treated as non-admin and sees no upload or delete controls.",
+        "Admin users see the full upload interface as before.",
+        "No upload-related controls are accessible via the DOM for non-admin users (not just visually hidden)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files listed in frontend.immutablePaths.",
+    "All Motoko logic must remain in the single backend/main.mo actor.",
+    "The existing video browsing, player, and ad management functionality must remain unaffected."
+  ],
+  "nonGoals": [
+    "Adding a UI for managing (adding/removing) admin principals.",
+    "Role-based access control beyond a simple admin/non-admin distinction.",
+    "Restricting access to the Ad Manager or Ad Assignment tabs in the Admin page.",
+    "Internet Identity login enforcement — anonymous browsing of the home page and video player remains allowed."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
